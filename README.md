@@ -1,8 +1,8 @@
 # ![Awakener's Orb](https://web.poecdn.com/image/Art/2DItems/Currency/TransferOrb.png) Awakened PoE Trade + Loot Filter Editor
 
-A fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) that adds an **in-game loot filter editor**: press a hotkey on an item to see which rule of your loot filter highlights it, and hide it, move it to another tier or change the rule — without leaving the game. Works with filters from [FilterBlade](https://www.filterblade.xyz/) / NeverSink, including **online filters**.
+A fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) with an **in-game loot filter editor** and a **stash regex panel**. The loot filter editor lets you press a hotkey on an item to see which rule of your loot filter highlights it, and hide it, move it to another tier or change the rule — without leaving the game. Works with filters from [FilterBlade](https://www.filterblade.xyz/) / NeverSink, including **online filters**.
 
-Everything else is the original app (price check, item info, map check…). New versions of the original app are merged automatically every day.
+Everything else is the original app (price check, item info, map check…). New versions of the parent fork and the original app are merged automatically every day.
 
 ➡ **[Download (Windows)](../../releases/latest)** — install `Awakened PoE Trade Setup <version>.exe`, it updates itself.
 
@@ -30,6 +30,8 @@ Everything else is the original app (price check, item info, map check…). New 
 
 **Online filters** (synced to your pathofexile.com account from FilterBlade) are supported: the first change creates the copy and switches the game to it (`/itemfilter`). **Update filter** downloads the latest version of the online filter and applies your changes on top of it in one click.
 
+**Regex panel** — a pinned panel with your saved stash search regexes: hover over the panel and click an entry to search the stash for that regex. Add, reorder, rename entries and set a show/hide hotkey in *Settings → Regex panel*. Entries longer than 250 characters (the stash search limit) are highlighted red.
+
 Other:
 - **Undo**, a list of all your changes for the filter, backups of every written file (last 30).
 - Area level is taken from `Client.txt` (found automatically for the standalone, Steam and Epic clients).
@@ -43,25 +45,26 @@ Other:
 ## Updates
 
 A GitHub Actions workflow in this repository runs daily:
-1. merges new commits of [SnosMe/awakened-poe-trade](https://github.com/SnosMe/awakened-poe-trade);
-2. builds Windows releases (version = original version + 3-digit build number, e.g. `3.30.102003`);
-3. publishes them here — the installed app downloads updates from this repository only.
+1. merges new commits of the parent fork [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-Linnik/awakened-poe-trade-loot-filter) (loot filter editor);
+2. merges new commits of the original app [SnosMe/awakened-poe-trade](https://github.com/SnosMe/awakened-poe-trade);
+3. builds Windows releases (version = original version + 3-digit build number, e.g. `3.30.102003`);
+4. publishes them here — the installed app downloads updates from this repository only.
 
-If the original app changes the same code, the workflow opens an issue instead of publishing a broken build.
+If new changes conflict, the workflow opens an issue instead of publishing a broken build.
 
 The portable exe does not update itself.
 
 ## Development
 
-Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The loot filter code lives in `renderer/src/web/loot-filter/` and `main/src/host-files/LootFilter.ts`.
+Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The loot filter code lives in `renderer/src/web/loot-filter/` and `main/src/host-files/LootFilter.ts`; the regex panel lives in `renderer/src/web/regex-panel/` and `main/src/windowing/PinnedAreas.ts`.
 
 ---
 
 ## Русский
 
-Форк [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade), в который добавлен **редактор лутфильтра прямо в игре**: наводишь на предмет, жмёшь хоткей — видишь, каким правилом фильтра он подсвечивается, и можешь скрыть его, перенести в другой тир или изменить правило, не выходя из игры. Работает с фильтрами [FilterBlade](https://www.filterblade.xyz/) / NeverSink, в том числе с **онлайн-фильтрами**.
+Форк [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) с **редактором лутфильтра прямо в игре** и **панелью regex для поиска по сундуку**. Редактор лутфильтра позволяет навести на предмет и нажать хоткей — видно, каким правилом фильтра он подсвечивается, и можно скрыть его, перенести в другой тир или изменить правило, не выходя из игры. Работает с фильтрами [FilterBlade](https://www.filterblade.xyz/) / NeverSink, в том числе с **онлайн-фильтрами**.
 
-Всё остальное — оригинальная программа (прайс-чек, информация о предмете, проверка карт…). Новые версии оригинала подтягиваются автоматически каждый день.
+Всё остальное — оригинальная программа (прайс-чек, информация о предмете, проверка карт…). Новые версии родительского форка и оригинала подтягиваются автоматически каждый день.
 
 ➡ **[Скачать (Windows)](../../releases/latest)** — установите `Awakened PoE Trade Setup <версия>.exe`, программа обновляется сама.
 
@@ -85,6 +88,8 @@ Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The loot filt
 
 **Онлайн-фильтры** (синхронизированные с аккаунтом pathofexile.com из FilterBlade): первое изменение создаёт копию и переключает на неё игру (`/itemfilter`). Кнопка **Обновить фильтр** одним нажатием скачивает свежую версию онлайн-фильтра и накладывает на неё ваши изменения.
 
+**Панель regex** — закреплённая панель с сохранёнными регулярными выражениями для поиска по сундуку: наведите курсор на панель и нажмите на запись, чтобы искать по этому выражению в сундуке. Добавлять, менять порядок, переименовывать записи и задавать хоткей показа/скрытия можно в *Настройки → Regex panel*. Слишком длинные для поля поиска записи (больше 250 символов) подсвечиваются красным.
+
 Ещё:
 - **Отмена**, список всех изменений в фильтре, бэкапы каждого записанного файла (последние 30).
 - Уровень зоны берётся из `Client.txt` (находится сам для клиента GGG, Steam и Epic).
@@ -96,7 +101,7 @@ Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The loot filt
 - Изменения применяются в игре командой `/itemfilter` или `/reloaditemfilter` в чате. Это можно выключить в настройках (тогда будет кнопка «Применить в игре»).
 
 ### Обновления
-GitHub Actions в этом репозитории каждый день вливает новые версии [оригинала](https://github.com/SnosMe/awakened-poe-trade), собирает релиз и публикует его здесь — установленная программа обновляется только отсюда. Если изменения автора конфликтуют с изменениями форка, вместо сломанной сборки создаётся issue. Portable-версия сама не обновляется.
+GitHub Actions в этом репозитории каждый день вливает новые версии родительского форка [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-Linnik/awakened-poe-trade-loot-filter) (редактор лутфильтра) и [оригинала](https://github.com/SnosMe/awakened-poe-trade), собирает релиз и публикует его здесь — установленная программа обновляется только отсюда. Если новые изменения конфликтуют, вместо сломанной сборки создаётся issue. Portable-версия сама не обновляется.
 
 ---
 
