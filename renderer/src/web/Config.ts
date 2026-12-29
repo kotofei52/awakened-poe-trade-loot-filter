@@ -663,7 +663,8 @@ function getConfigForHost (): HostConfig {
     if (toggleKey) {
       actions.push({
         shortcut: toggleKey,
-        action: { type: 'trigger-event', target: `regex-panel-toggle:${widget.wmId}`, focusOverlay: true }
+        keepModKeys: true,
+        action: { type: 'trigger-event', target: `regex-panel-toggle:${widget.wmId}` }
       })
     }
   }
