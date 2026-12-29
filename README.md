@@ -51,3 +51,11 @@ GitHub Actions в этом репозитории каждый день влив
 ---
 
 Original app by [SnosMe](https://github.com/SnosMe) and contributors. MIT license.
+
+---
+
+<!-- AI-NOTE:BEGIN -->
+**Made with AI.** This repository (the regex panel, its documentation and the related tooling) was written by an AI coding agent, with a human directing the work and testing the result.
+<!-- AI-NOTE:END -->
+
+**Сделано с помощью ИИ.** Этот репозиторий (панель regex, документация и сопутствующие инструменты) написан ИИ-агентом; человек руководил работой и проверял результат.
