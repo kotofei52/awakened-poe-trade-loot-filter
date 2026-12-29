@@ -1,7 +1,8 @@
-# Keeps this fork in sync with the original app and publishes Windows releases
-# with the loot filter editor. Installed apps (Setup exe) auto-update from these releases.
+# Keeps this fork in sync with the original app and its parent fork, and publishes
+# Windows releases. Installed apps (Setup exe) auto-update from these releases.
 #
-# - daily: merges new commits of SnosMe/awakened-poe-trade (master) into this branch
+# - daily: merges new commits of Vlad-Linnik/awakened-poe-trade-loot-filter (master)
+#   and SnosMe/awakened-poe-trade (master) into this branch
 # - on a merge conflict: opens an issue and publishes nothing
 # - builds and publishes a release when the branch has commits that were not released yet
 
@@ -25,6 +26,7 @@ concurrency:
 
 env:
   BRANCH: master
+  FORK_UPSTREAM: https://github.com/Vlad-Linnik/awakened-poe-trade-loot-filter.git
   UPSTREAM: https://github.com/SnosMe/awakened-poe-trade.git
 
 jobs:
@@ -40,22 +42,40 @@ jobs:
           ref: ${{ env.BRANCH }}
           fetch-depth: 0
 
-      - name: Merge new commits of the original app
+      - name: Merge new commits of the parent fork and the original app
         id: merge
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # .gitattributes: README.md merge=ours (the fork has its own README)
           git config merge.ours.driver true
+          git remote add forkup "$FORK_UPSTREAM"
           git remote add upstream "$UPSTREAM"
+          git fetch --no-tags forkup master
           git fetch --no-tags upstream master
-          if git merge-base --is-ancestor upstream/master HEAD; then
-            echo "Up to date with the original app"
-          elif git merge --no-edit -m "Merge the original app (SnosMe/awakened-poe-trade)" upstream/master; then
-            git push origin "HEAD:$BRANCH"
+          conflict=false
+          if git merge-base --is-ancestor forkup/master HEAD; then
+            echo "Up to date with the parent fork"
+          elif git merge --no-edit -m "Merge the parent fork (Vlad-Linnik/awakened-poe-trade-loot-filter)" forkup/master; then
+            echo "Merged the parent fork"
           else
             git merge --abort
+            conflict=true
+          fi
+          if [ "$conflict" = false ]; then
+            if git merge-base --is-ancestor upstream/master HEAD; then
+              echo "Up to date with the original app"
+            elif git merge --no-edit -m "Merge the original app (SnosMe/awakened-poe-trade)" upstream/master; then
+              echo "Merged the original app"
+            else
+              git merge --abort
+              conflict=true
+            fi
+          fi
+          if [ "$conflict" = true ]; then
             echo "conflict=true" >> "$GITHUB_OUTPUT"
+          else
+            git push origin "HEAD:$BRANCH"
           fi
 
       - name: Report merge conflict
@@ -65,7 +85,7 @@ jobs:
         run: |
           title="New version of the original app needs a manual merge"
           if [ -z "$(gh issue list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
-            gh issue create --title "$title" --body "The daily sync could not merge \`SnosMe/awakened-poe-trade\` master into \`$BRANCH\` automatically (conflict). No release was published. Merge it locally (\`git pull $UPSTREAM master\`), resolve the conflicts and push."
+            gh issue create --title "$title" --body "The daily sync could not merge the parent fork (\`Vlad-Linnik/awakened-poe-trade-loot-filter\`) or the original app (\`SnosMe/awakened-poe-trade\`) into \`$BRANCH\` automatically (conflict). No release was published. Merge it locally (\`git pull $FORK_UPSTREAM master\` and \`git pull $UPSTREAM master\`), resolve the conflicts and push."
           fi
           exit 1
 
