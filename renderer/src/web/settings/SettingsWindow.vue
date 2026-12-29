@@ -217,7 +217,7 @@ function menuByType (type?: string) {
       return [
         [SettingsHotkeys, SettingsChat],
         [SettingsGeneral],
-        [SettingsPricecheck, SettingsMaps, SettingsItemcheck, SettingsLootFilter],
+        [SettingsPricecheck, SettingsMaps, SettingsItemcheck, SettingsLootFilter, SettingsRegexPanel],
         [SettingsDebug, SettingsAbout]
       ]
   }

@@ -33,7 +33,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DndContainer from 'vuedraggable'
 import HotkeyInput from '../settings/HotkeyInput.vue'
@@ -47,17 +47,41 @@ export default defineComponent({
   setup (props) {
     const { t } = useI18n()
 
+    // Opened from the main menu (Shift + Space) there is no widget selected:
+    // edit the first regex panel widget, create it on first use.
+    if (!props.configWidget) {
+      const existing = props.config.widgets.find(w => w.wmType === 'regex-panel')
+      if (!existing) {
+        props.config.widgets.push({
+          wmId: Math.max(0, ...props.config.widgets.map(_ => _.wmId)) + 1,
+          wmType: 'regex-panel',
+          wmTitle: '',
+          wmWants: 'show',
+          wmZorder: null,
+          wmFlags: [],
+          anchor: { pos: 'tl', x: 35, y: 72 },
+          toggleKey: null,
+          entries: [{ id: 1, name: '', text: '' }]
+        } as RegexPanelWidget)
+      }
+    }
+
+    const widget = computed<RegexPanelWidget>(() => {
+      if (props.configWidget) return props.configWidget
+      return props.config.widgets.find(w => w.wmType === 'regex-panel') as RegexPanelWidget
+    })
+
     return {
       t,
-      title: configModelValue(() => props.configWidget, 'wmTitle'),
-      toggleKey: configModelValue(() => props.configWidget, 'toggleKey'),
-      entries: configModelValue(() => props.configWidget, 'entries'),
+      title: configModelValue(() => widget.value, 'wmTitle'),
+      toggleKey: configModelValue(() => widget.value, 'toggleKey'),
+      entries: configModelValue(() => widget.value, 'entries'),
       removeEntry (id: number) {
-        props.configWidget.entries = props.configWidget.entries.filter(_ => _.id !== id)
+        widget.value.entries = widget.value.entries.filter(_ => _.id !== id)
       },
       addEntry () {
-        props.configWidget.entries.push({
-          id: Math.max(0, ...props.configWidget.entries.map(_ => _.id)) + 1,
+        widget.value.entries.push({
+          id: Math.max(0, ...widget.value.entries.map(_ => _.id)) + 1,
           text: '',
           name: ''
         })
