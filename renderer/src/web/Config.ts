@@ -126,7 +126,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 24,
+  configVersion: 25,
   overlayKey: 'Shift + Space',
   overlayBackground: 'rgba(129, 139, 149, 0.15)',
   overlayBackgroundClose: true,
@@ -504,6 +504,17 @@ function upgradeConfig (_config: Config): Config {
 
     config.configVersion = 24
   }
+
+  if (config.configVersion < 25) {
+    // The first build with the hotkey toggled wmWants without opening the overlay,
+    // which could leave the panel hidden even when the overlay is open.
+    for (const widget of config.widgets) {
+      if (widget.wmType !== 'regex-panel') continue
+      widget.wmWants = 'show'
+    }
+
+    config.configVersion = 25
+  }
   /* eslint-enable */
 
   return config as unknown as Config
@@ -652,8 +663,7 @@ function getConfigForHost (): HostConfig {
     if (toggleKey) {
       actions.push({
         shortcut: toggleKey,
-        keepModKeys: true,
-        action: { type: 'trigger-event', target: `regex-panel-toggle:${widget.wmId}` }
+        action: { type: 'trigger-event', target: `regex-panel-toggle:${widget.wmId}`, focusOverlay: true }
       })
     }
   }

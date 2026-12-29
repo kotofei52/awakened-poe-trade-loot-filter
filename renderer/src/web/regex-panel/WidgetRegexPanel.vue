@@ -69,11 +69,9 @@ function stashSearch (text: string) {
 const hotkeyController = MainProcess.onEvent('MAIN->CLIENT::widget-action', (e) => {
   if (e.target !== `regex-panel-toggle:${props.config.wmId}`) return
 
-  if (props.config.wmWants === 'show') {
-    wm.hide(props.config.wmId)
-  } else {
-    wm.show(props.config.wmId)
-  }
+  // The hotkey opens the overlay (focusOverlay), and the panel is hidden while
+  // the overlay is inactive, so it must always be shown instead of toggled.
+  wm.show(props.config.wmId)
 })
 
 // tell the main process where the panel is, so it can be clicked

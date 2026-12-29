@@ -8,7 +8,7 @@ A fork of [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-L
 
 ## What this fork adds
 
-**Regex panel** — a panel with your saved stash search regexes: click an entry to search the stash for that regex. It is shown in the overlay only (hidden in the game by default); the show / hide hotkey (default **Alt + W**) is in *Settings → Hotkeys*.
+**Regex panel** — a panel with your saved stash search regexes: click an entry to search the stash for that regex. It is shown in the overlay only (hidden in the game by default); the hotkey that opens the overlay with the panel (default **Alt + W**) is in *Settings → Hotkeys*.
 
 - add, remove and reorder entries, give them friendly names and set the panel title in *Settings → Regex panel* or from the main menu (**Shift + Space** → *Regex panel*);
 - entries longer than 250 characters (the stash search limit) are highlighted red.
@@ -39,7 +39,7 @@ Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The regex pan
 
 ### Что добавлено
 
-**Панель regex** — панель с сохранёнными регулярными выражениями для поиска по сундуку: нажмите на запись, чтобы искать по этому выражению в сундуке. Показывается только в оверлее (в игре по умолчанию скрыта); хоткей показа / скрытия (по умолчанию **Alt + W**) настраивается в *Настройки → Hotkeys*.
+**Панель regex** — панель с сохранёнными регулярными выражениями для поиска по сундуку: нажмите на запись, чтобы искать по этому выражению в сундуке. Показывается только в оверлее (в игре по умолчанию скрыта); хоткей, открывающий оверлей с панелью (по умолчанию **Alt + W**), настраивается в *Настройки → Hotkeys*.
 
 - добавлять, удалять и менять порядок записей, задавать им понятные названия и заголовок панели можно в *Настройки → Regex panel* или в основном меню (**Shift + Space** → *Regex panel*);
 - слишком длинные для поля поиска записи (больше 250 символов) подсвечиваются красным.
