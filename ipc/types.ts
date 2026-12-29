@@ -67,6 +67,7 @@ export type IpcEvent =
   IpcFocusGame |
   IpcHideExclusiveWidget |
   IpcTrackArea |
+  IpcPinnedArea |
   // events used by any type of Client:
   IpcSaveConfig |
   IpcUpdaterState |
@@ -91,6 +92,8 @@ type IpcFocusChange =
     game: boolean
     overlay: boolean
     usingHotkey: boolean
+    // overlay is active only because the cursor is over a pinned widget
+    hover: boolean
   }>
 
 type IpcVisibility =
@@ -111,6 +114,12 @@ type IpcTrackArea =
     from: { x: number, y: number }
     area: { x: number, y: number, width: number, height: number }
     dpr: number
+  }>
+
+type IpcPinnedArea =
+  Event<'OVERLAY->MAIN::pinned-area', {
+    id: number
+    area: { x: number, y: number, width: number, height: number } | null
   }>
 
 type IpcHostConfig =

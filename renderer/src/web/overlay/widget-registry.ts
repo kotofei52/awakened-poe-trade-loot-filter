@@ -11,6 +11,7 @@ import WidgetItemSearch from '../item-search/WidgetItemSearch.vue'
 import WidgetSettings from '../settings/SettingsWindow.vue'
 import WidgetLootFilter from '../loot-filter/WidgetLootFilter.vue'
 import WidgetCodex from '../codex/WidgetCodex.vue'
+import WidgetRegexPanel from '../regex-panel/WidgetRegexPanel.vue'
 
 type WidgetComponent = Component & { widget: WidgetSpec }
 
@@ -29,6 +30,7 @@ registry.widgets.push(WidgetSettings as unknown as WidgetComponent)
 registry.widgets.push(WidgetItemSearch as unknown as WidgetComponent)
 registry.widgets.push(WidgetTimer as unknown as WidgetComponent)
 registry.widgets.push(WidgetStashSearch as unknown as WidgetComponent)
+registry.widgets.push(WidgetRegexPanel as unknown as WidgetComponent)
 registry.widgets.push(PriceCheckWindow as unknown as WidgetComponent)
 registry.widgets.push(WidgetItemCheck as unknown as WidgetComponent)
 registry.widgets.push(WidgetImageStrip as unknown as WidgetComponent)

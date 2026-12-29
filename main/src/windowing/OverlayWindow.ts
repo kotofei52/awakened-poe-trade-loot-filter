@@ -8,6 +8,7 @@ import type { GameWindow } from './GameWindow'
 export class OverlayWindow {
   public isInteractable = false
   public wasUsedRecently = true
+  public isHover = false
   private window?: BrowserWindow
   private overlayKey: string = 'Shift + Space'
   private isOverlayKeyUsed = false
@@ -84,6 +85,7 @@ export class OverlayWindow {
   assertGameActive = () => {
     if (this.isInteractable) {
       this.isInteractable = false
+      this.isHover = false
       OverlayController.focusTarget()
       this.poeWindow.isActive = true
     }
@@ -158,13 +160,15 @@ export class OverlayWindow {
   private handlePoeWindowActiveChange = (isActive: boolean) => {
     if (isActive && this.isInteractable) {
       this.isInteractable = false
+      this.isHover = false
     }
     this.server.sendEventTo('broadcast', {
       name: 'MAIN->OVERLAY::focus-change',
       payload: {
         game: isActive,
         overlay: this.isInteractable,
-        usingHotkey: this.isOverlayKeyUsed
+        usingHotkey: this.isOverlayKeyUsed,
+        hover: this.isInteractable && this.isHover
       }
     })
     this.isOverlayKeyUsed = false

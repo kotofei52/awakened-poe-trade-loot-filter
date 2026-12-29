@@ -3,6 +3,7 @@ import { uIOhook, UiohookKey, UiohookWheelEvent } from 'uiohook-napi'
 import { isModKey, KeyToElectron, mergeTwoHotkeys } from '../../../ipc/KeyToCode'
 import { typeInChat, stashSearch } from './text-box'
 import { WidgetAreaTracker } from '../windowing/WidgetAreaTracker'
+import { PinnedAreas } from '../windowing/PinnedAreas'
 import { HostClipboard } from './HostClipboard'
 import { OcrWorker } from '../vision/link-main'
 import type { ShortcutAction } from '../../../ipc/types'
@@ -20,6 +21,7 @@ export class Shortcuts {
   private stashScroll = false
   private logKeys = false
   private areaTracker: WidgetAreaTracker
+  private pinnedAreas: PinnedAreas
   private clipboard: HostClipboard
 
   static async create (
@@ -43,6 +45,7 @@ export class Shortcuts {
     private ocrWorker: OcrWorker
   ) {
     this.areaTracker = new WidgetAreaTracker(server, overlay)
+    this.pinnedAreas = new PinnedAreas(server, overlay, poeWindow)
     this.clipboard = new HostClipboard(logger)
 
     this.poeWindow.on('active-change', (isActive) => {
@@ -59,6 +62,7 @@ export class Shortcuts {
 
     this.server.onEventAnyClient('CLIENT->MAIN::user-action', (e) => {
       if (e.action === 'stash-search') {
+        this.pinnedAreas.pause()
         stashSearch(e.text, this.clipboard, this.overlay)
       } else if (e.action === 'paste-in-chat') {
         this.overlay.assertGameActive()

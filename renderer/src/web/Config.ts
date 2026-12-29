@@ -4,6 +4,7 @@ import { Host } from '@/web/background/IPC'
 import { HostConfig, ShortcutAction } from '@ipc/types'
 import type * as widget from './overlay/widgets'
 import type { StashSearchWidget } from './stash-search/widget'
+import type { RegexPanelWidget } from './regex-panel/widget'
 import type { ItemCheckWidget } from './item-check/widget'
 import type { ItemSearchWidget } from './item-search/widget'
 import type { LootFilterWidget } from './loot-filter/api'
@@ -615,6 +616,18 @@ function getConfigForHost (): HostConfig {
           action: { type: 'ocr-text', target: 'heist-gems' }
         })
       }
+    }
+  }
+
+  for (const widget of config.widgets) {
+    if (widget.wmType !== 'regex-panel') continue
+    const { toggleKey } = widget as RegexPanelWidget
+    if (toggleKey) {
+      actions.push({
+        shortcut: toggleKey,
+        keepModKeys: true,
+        action: { type: 'trigger-event', target: `regex-panel-toggle:${widget.wmId}` }
+      })
     }
   }
 

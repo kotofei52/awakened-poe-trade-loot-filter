@@ -274,6 +274,10 @@
     "toggle_key": "Start and Pause",
     "reset_key": "Reset"
   },
+  "regex_panel": {
+    "name": "Regex panel",
+    "toggle_key": "show / hide panel"
+  },
   "stash_search": {
     "enable_keys": "Keys",
     "name": "Stash search",

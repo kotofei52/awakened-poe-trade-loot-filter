@@ -65,6 +65,7 @@ import SettingsItemcheck from '../item-check/settings-item-check.vue'
 import SettingsDebug from './debug.vue'
 import SettingsMaps from '../map-check/settings-maps.vue'
 import SettingsStashSearch from '../stash-search/stash-search-editor.vue'
+import SettingsRegexPanel from '../regex-panel/regex-panel-editor.vue'
 import SettingsStopwatch from '../stopwatch/settings-stopwatch.vue'
 import SettingsItemSearch from '../item-search/settings-item-search.vue'
 import SettingsLootFilter from '../loot-filter/settings-loot-filter.vue'
@@ -202,6 +203,8 @@ function menuByType (type?: string) {
   switch (type) {
     case 'stash-search':
       return [[SettingsStashSearch]]
+    case 'regex-panel':
+      return [[SettingsRegexPanel]]
     case 'timer':
       return [[SettingsStopwatch]]
     case 'item-check':

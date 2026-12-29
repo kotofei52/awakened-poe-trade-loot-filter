@@ -91,7 +91,8 @@ export default defineComponent({
     })
 
     Host.onEvent('MAIN->OVERLAY::focus-change', (state) => {
-      active.value = state.overlay
+      // hovering a pinned widget must not reveal the rest of the overlay
+      active.value = state.overlay && !state.hover
       gameFocused.value = state.game
 
       if (active.value === false) {
