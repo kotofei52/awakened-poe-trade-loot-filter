@@ -1,6 +1,8 @@
 # ![Awakener's Orb](https://web.poecdn.com/image/Art/2DItems/Currency/TransferOrb.png) Awakened PoE Trade + Loot Filter Editor
 
-A fork of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) with an **in-game loot filter editor** and a **stash regex panel**. The loot filter editor lets you press a hotkey on an item to see which rule of your loot filter highlights it, and hide it, move it to another tier or change the rule — without leaving the game. Works with filters from [FilterBlade](https://www.filterblade.xyz/) / NeverSink, including **online filters**.
+A fork of [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-Linnik/awakened-poe-trade-loot-filter) (which adds an **in-game loot filter editor** on top of [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade)), with our own addition: a **stash regex panel** for one-click saved regex searches in the stash.
+
+From the parent fork: the **in-game loot filter editor** — press a hotkey on an item to see which rule of your loot filter highlights it, and hide it, move it to another tier or change the rule, without leaving the game. Works with filters from [FilterBlade](https://www.filterblade.xyz/) / NeverSink, including **online filters**.
 
 Everything else is the original app (price check, item info, map check…). New versions of the parent fork and the original app are merged automatically every day.
 
@@ -62,7 +64,9 @@ Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The loot filt
 
 ## Русский
 
-Форк [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) с **редактором лутфильтра прямо в игре** и **панелью regex для поиска по сундуку**. Редактор лутфильтра позволяет навести на предмет и нажать хоткей — видно, каким правилом фильтра он подсвечивается, и можно скрыть его, перенести в другой тир или изменить правило, не выходя из игры. Работает с фильтрами [FilterBlade](https://www.filterblade.xyz/) / NeverSink, в том числе с **онлайн-фильтрами**.
+Форк [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-Linnik/awakened-poe-trade-loot-filter) (тот, в свою очередь, добавляет **редактор лутфильтра прямо в игре** к [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade)) с нашим добавлением: **панель regex для поиска по сундуку** — сохранённые регулярные выражения в один клик.
+
+Из родительского форка: **редактор лутфильтра прямо в игре** — наводишь на предмет и жмёшь хоткей, видишь, каким правилом фильтра он подсвечивается, и можешь скрыть его, перенести в другой тир или изменить правило, не выходя из игры. Работает с фильтрами [FilterBlade](https://www.filterblade.xyz/) / NeverSink, в том числе с **онлайн-фильтрами**.
 
 Всё остальное — оригинальная программа (прайс-чек, информация о предмете, проверка карт…). Новые версии родительского форка и оригинала подтягиваются автоматически каждый день.
 
