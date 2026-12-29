@@ -19,7 +19,18 @@ export default {
     type: 'regex-panel',
     instances: 'multi',
     trNameKey: 'regex_panel.name',
-    defaultInstances: (): RegexPanelWidget[] => []
+    defaultInstances: (): RegexPanelWidget[] => [{
+      wmId: 0,
+      wmType: 'regex-panel',
+      wmTitle: '',
+      wmWants: 'show',
+      wmZorder: null,
+      wmFlags: [],
+      // under the stash search field, right of the stash
+      anchor: { pos: 'tl', x: 35, y: 72 },
+      toggleKey: null,
+      entries: [{ id: 1, name: '', text: '' }]
+    }]
   } satisfies WidgetSpec
 }
 </script>

@@ -126,7 +126,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 22,
+  configVersion: 23,
   overlayKey: 'Shift + Space',
   overlayBackground: 'rgba(129, 139, 149, 0.15)',
   overlayBackgroundClose: true,
@@ -476,6 +476,18 @@ function upgradeConfig (_config: Config): Config {
     }
 
     config.configVersion = 22
+  }
+
+  if (config.configVersion < 23) {
+    if (!config.widgets.some(w => w.wmType === 'regex-panel')) {
+      const spec = widgetRegistry.getWidgetComponent('regex-panel')!.widget
+      const regexPanel = spec.defaultInstances!()[0]
+      regexPanel.wmId = Math.max(0, ...config.widgets.map(_ => _.wmId)) + 1
+      regexPanel.wmWants = 'show'
+      config.widgets.push(regexPanel)
+    }
+
+    config.configVersion = 23
   }
   /* eslint-enable */
 
