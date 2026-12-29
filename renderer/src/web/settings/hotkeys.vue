@@ -30,6 +30,7 @@ import { PriceCheckWidget, DelveGridWidget } from '@/web/overlay/interfaces'
 import { ItemCheckWidget } from '../item-check/widget.js'
 import type { LootFilterWidget } from '../loot-filter/api'
 import type { CodexWidget } from '../codex/widget'
+import type { RegexPanelWidget } from '../regex-panel/widget'
 
 import UiRadio from '@/web/ui/UiRadio.vue'
 import HotkeysGeneric, { HotkeySchema } from '../settings/HotkeysGeneric.vue'
@@ -42,7 +43,8 @@ const hotkeys = computed<HotkeySchema[]>(() => {
   const delveGridWidget = findWidget<DelveGridWidget>('delve-grid', props.config)!
   const lootFilterWidget = findWidget<LootFilterWidget>('loot-filter', props.config)!
   const codexWidget = findWidget<CodexWidget>('codex', props.config)!
-  return [{
+  const regexPanelWidget = findWidget<RegexPanelWidget>('regex-panel', props.config)
+  const list: HotkeySchema[] = [{
     translationKey: 'price_check.name',
     items: [{
       translationKey: 'price_check.hotkey',
@@ -77,6 +79,13 @@ const hotkeys = computed<HotkeySchema[]>(() => {
     translationKey: 'settings.delve_grid',
     config: _configModelValue(delveGridWidget, 'toggleKey')
   }]
+  if (regexPanelWidget) {
+    list.push({
+      translationKey: 'regex_panel.toggle_key',
+      config: _configModelValue(regexPanelWidget, 'toggleKey')
+    })
+  }
+  return list
 })
 
 const stashScroll = configModelValue(() => props.config, 'stashScroll')

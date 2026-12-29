@@ -25,10 +25,10 @@ export default {
       wmTitle: '',
       wmWants: 'show',
       wmZorder: null,
-      wmFlags: [],
+      wmFlags: ['invisible-on-blur'],
       // under the stash search field, right of the stash
       anchor: { pos: 'tl', x: 35, y: 72 },
-      toggleKey: null,
+      toggleKey: 'Alt + W',
       entries: [{ id: 1, name: '', text: '' }]
     }]
   } satisfies WidgetSpec
@@ -50,10 +50,10 @@ const props = defineProps<{
 const wm = inject<WidgetManager>('wm')!
 
 if (props.config.wmFlags[0] === 'uninitialized') {
-  props.config.wmFlags = []
+  props.config.wmFlags = ['invisible-on-blur']
   // under the stash search field, right of the stash
   props.config.anchor = { pos: 'tl', x: 35, y: 72 }
-  props.config.toggleKey = null
+  props.config.toggleKey = 'Alt + W'
   props.config.entries = [{ id: 1, name: '', text: '' }]
   wm.show(props.config.wmId)
 }

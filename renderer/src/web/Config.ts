@@ -126,7 +126,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 23,
+  configVersion: 24,
   overlayKey: 'Shift + Space',
   overlayBackground: 'rgba(129, 139, 149, 0.15)',
   overlayBackgroundClose: true,
@@ -488,6 +488,21 @@ function upgradeConfig (_config: Config): Config {
     }
 
     config.configVersion = 23
+  }
+
+  if (config.configVersion < 24) {
+    for (const widget of config.widgets) {
+      if (widget.wmType !== 'regex-panel') continue
+      const regexPanel = widget as RegexPanelWidget
+      if (!regexPanel.wmFlags.includes('invisible-on-blur')) {
+        regexPanel.wmFlags.push('invisible-on-blur')
+      }
+      if (!regexPanel.toggleKey) {
+        regexPanel.toggleKey = 'Alt + W'
+      }
+    }
+
+    config.configVersion = 24
   }
   /* eslint-enable */
 

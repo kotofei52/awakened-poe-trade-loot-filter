@@ -2,10 +2,6 @@
   <div class="max-w-md p-2">
     <input class="bg-gray-900 rounded px-1 w-48 mb-2" :placeholder="t('widget.title')"
       v-model="title" />
-    <div class="flex items-center gap-2 mb-2">
-      <span>{{ t('regex_panel.toggle_key') }}</span>
-      <hotkey-input v-model="toggleKey" />
-    </div>
     <dnd-container tag="div" class="flex flex-col gap-y-2"
       v-model="entries" item-key="id"
       handle="[data-qa=drag-handle]" :animation="200" :force-fallback="true">
@@ -36,13 +32,12 @@
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DndContainer from 'vuedraggable'
-import HotkeyInput from '../settings/HotkeyInput.vue'
 import { configProp, configModelValue } from '../settings/utils.js'
 import type { RegexPanelWidget } from './widget.js'
 
 export default defineComponent({
   name: 'regex_panel.name',
-  components: { DndContainer, HotkeyInput },
+  components: { DndContainer },
   props: configProp<RegexPanelWidget>(),
   setup (props) {
     const { t } = useI18n()
@@ -58,9 +53,9 @@ export default defineComponent({
           wmTitle: '',
           wmWants: 'show',
           wmZorder: null,
-          wmFlags: [],
+          wmFlags: ['invisible-on-blur'],
           anchor: { pos: 'tl', x: 35, y: 72 },
-          toggleKey: null,
+          toggleKey: 'Alt + W',
           entries: [{ id: 1, name: '', text: '' }]
         } as RegexPanelWidget)
       }
@@ -74,7 +69,6 @@ export default defineComponent({
     return {
       t,
       title: configModelValue(() => widget.value, 'wmTitle'),
-      toggleKey: configModelValue(() => widget.value, 'toggleKey'),
       entries: configModelValue(() => widget.value, 'entries'),
       removeEntry (id: number) {
         widget.value.entries = widget.value.entries.filter(_ => _.id !== id)
