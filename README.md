@@ -10,7 +10,7 @@ A fork of [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-L
 
 **Regex panel** — a panel with your saved stash search regexes: click an entry to search the stash for that regex. It is hidden in the game by default and shown in the overlay (or directly with the hotkey, default **Alt + W**, which toggles the panel independently of the overlay key; configured in *Settings → Hotkeys*).
 
-- add, remove and reorder entries, give them friendly names and set the panel title in *Settings → Regex panel* or from the main menu (**Shift + Space** → *Regex panel*);
+- add, remove and reorder entries, give them friendly names and set the panel title in *Settings → Regex panel* or from the main menu (**Shift + Space** → *Regex panel*); the widget controls (hide / edit / move / delete) are shown only when the overlay is open, not when the panel is toggled over the game with the hotkey;
 - entries longer than 250 characters (the stash search limit) are highlighted red.
 
 ## Updates
@@ -41,7 +41,7 @@ Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The regex pan
 
 **Панель regex** — панель с сохранёнными регулярными выражениями для поиска по сундуку: нажмите на запись, чтобы искать по этому выражению в сундуке. В игре по умолчанию скрыта и показывается в оверлее (или сразу по хоткею, по умолчанию **Alt + W** — он переключает панель независимо от клавиши оверлея; настраивается в *Настройки → Hotkeys*).
 
-- добавлять, удалять и менять порядок записей, задавать им понятные названия и заголовок панели можно в *Настройки → Regex panel* или в основном меню (**Shift + Space** → *Regex panel*);
+- добавлять, удалять и менять порядок записей, задавать им понятные названия и заголовок панели можно в *Настройки → Regex panel* или в основном меню (**Shift + Space** → *Regex panel*); кнопки управления виджетом (скрыть / изменить / двигать / удалить) показываются только в открытом оверлее, а не при показе панели по хоткею поверх игры;
 - слишком длинные для поля поиска записи (больше 250 символов) подсвечиваются красным.
 
 ### Обновления

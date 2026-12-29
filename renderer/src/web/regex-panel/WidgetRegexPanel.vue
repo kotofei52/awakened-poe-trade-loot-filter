@@ -1,5 +1,5 @@
 <template>
-  <Widget :config="config" move-handles="corners" :inline-edit="false">
+  <Widget :config="config" move-handles="corners" :inline-edit="false" actions-in-overlay-only>
     <div ref="panel" class="widget-default-style p-1 flex flex-col overflow-y-auto min-h-0" style="min-width: 8rem;">
       <div class="text-gray-100 p-1 truncate">{{ config.wmTitle || t('regex_panel.name') }}</div>
       <div class="flex flex-col gap-y-1 overflow-y-auto min-h-0">

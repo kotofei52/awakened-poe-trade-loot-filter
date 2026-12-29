@@ -2,7 +2,7 @@
   <div @mousedown="handleMouseDown">
     <div :class="[$style.widget, { 'opacity-75': isMoving }]" :style="widgetPosition">
       <slot :isEditing="isEditing" :isMoving="isMoving" />
-      <div class="absolute px-1" :style="actionsPosition" style="background: rgba(0,0,0,0.01);">
+      <div v-if="!actionsInOverlayOnly || overlayActive" class="absolute px-1" :style="actionsPosition" style="background: rgba(0,0,0,0.01);">
         <div :class="$style.actionsPanel">
           <button v-if="hideable" @click="hide"
             :class="$style.action">{{ t('widget.hide') }}</button>
@@ -79,10 +79,15 @@ export default defineComponent({
     inlineEdit: {
       type: Boolean,
       default: true
+    },
+    actionsInOverlayOnly: {
+      type: Boolean,
+      default: false
     }
   },
   setup (props) {
     const wm = inject<WidgetManager>('wm')!
+    const overlayActive = computed(() => wm.active.value)
 
     const moverPosition = computed(() => {
       const { anchor, wmZorder } = props.config
@@ -210,6 +215,7 @@ export default defineComponent({
 
     return {
       t,
+      overlayActive,
       moverPosition,
       widgetPosition,
       actionsPosition,
