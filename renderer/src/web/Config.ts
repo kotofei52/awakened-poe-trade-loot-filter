@@ -126,7 +126,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 25,
+  configVersion: 26,
   overlayKey: 'Shift + Space',
   overlayBackground: 'rgba(129, 139, 149, 0.15)',
   overlayBackgroundClose: true,
@@ -514,6 +514,20 @@ function upgradeConfig (_config: Config): Config {
     }
 
     config.configVersion = 25
+  }
+
+  if (config.configVersion < 26) {
+    // Regex panel visibility over the game is now tracked separately (showInGame),
+    // while the overlay always shows the panel regardless of the game toggle.
+    for (const widget of config.widgets) {
+      if (widget.wmType !== 'regex-panel') continue
+      const regexPanel = widget as RegexPanelWidget
+      regexPanel.showInGame ??= regexPanel.wmWants === 'show' && !regexPanel.wmFlags.includes('invisible-on-blur')
+      regexPanel.wmWants = 'show'
+      regexPanel.wmFlags = regexPanel.wmFlags.filter(flag => flag !== 'invisible-on-blur')
+    }
+
+    config.configVersion = 26
   }
   /* eslint-enable */
 

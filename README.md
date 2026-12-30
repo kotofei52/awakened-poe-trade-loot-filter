@@ -8,7 +8,7 @@ A fork of [Vlad-Linnik/awakened-poe-trade-loot-filter](https://github.com/Vlad-L
 
 ## What this fork adds
 
-**Regex panel** — a panel with your saved stash search regexes: click an entry to search the stash for that regex. It is hidden in the game by default and shown in the overlay (or directly with the hotkey, default **Alt + W**, which toggles the panel independently of the overlay key; configured in *Settings → Hotkeys*).
+**Regex panel** — a panel with your saved stash search regexes: click an entry to search the stash for that regex. It is hidden in the game by default; the hotkey (default **Alt + W**, configured in *Settings → Hotkeys*) toggles the panel over the game independently of the overlay key. Opening the overlay (**Shift + Space**) always shows the panel while the widget exists — even if it was hidden over the game with the hotkey.
 
 - add, remove and reorder entries, give them friendly names and set the panel title in *Settings → Regex panel* or from the main menu (**Shift + Space** → *Regex panel*); the widget controls (hide / edit / move / delete) are shown only when the overlay is open, not when the panel is toggled over the game with the hotkey;
 - entries longer than 250 characters (the stash search limit) are highlighted red.
@@ -39,7 +39,7 @@ Same as the original app — see [DEVELOPING.md](./DEVELOPING.md). The regex pan
 
 ### Что добавлено
 
-**Панель regex** — панель с сохранёнными регулярными выражениями для поиска по сундуку: нажмите на запись, чтобы искать по этому выражению в сундуке. В игре по умолчанию скрыта и показывается в оверлее (или сразу по хоткею, по умолчанию **Alt + W** — он переключает панель независимо от клавиши оверлея; настраивается в *Настройки → Hotkeys*).
+**Панель regex** — панель с сохранёнными регулярными выражениями для поиска по сундуку: нажмите на запись, чтобы искать по этому выражению в сундуке. В игре по умолчанию скрыта; хоткей (по умолчанию **Alt + W**, настраивается в *Настройки → Hotkeys*) переключает панель поверх игры независимо от клавиши оверлея. При открытии оверлея (**Shift + Space**) панель показывается всегда, пока виджет не удалён — даже если она была выключена в игре хоткеем.
 
 - добавлять, удалять и менять порядок записей, задавать им понятные названия и заголовок панели можно в *Настройки → Regex panel* или в основном меню (**Shift + Space** → *Regex panel*); кнопки управления виджетом (скрыть / изменить / двигать / удалить) показываются только в открытом оверлее, а не при показе панели по хоткею поверх игры;
 - слишком длинные для поля поиска записи (больше 250 символов) подсвечиваются красным.

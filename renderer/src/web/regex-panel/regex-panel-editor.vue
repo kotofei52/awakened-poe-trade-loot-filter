@@ -53,9 +53,10 @@ export default defineComponent({
           wmTitle: '',
           wmWants: 'show',
           wmZorder: null,
-          wmFlags: ['invisible-on-blur'],
+          wmFlags: [],
           anchor: { pos: 'tl', x: 35, y: 72 },
           toggleKey: 'Alt + W',
+          showInGame: false,
           entries: [{ id: 1, name: '', text: '' }]
         } as RegexPanelWidget)
       }

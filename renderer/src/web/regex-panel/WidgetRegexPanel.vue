@@ -1,5 +1,5 @@
 <template>
-  <Widget :config="config" move-handles="corners" :inline-edit="false" actions-in-overlay-only>
+  <Widget :config="config" move-handles="corners" :inline-edit="false" actions-in-overlay-only :hideable="false">
     <div ref="panel" class="widget-default-style p-1 flex flex-col overflow-y-auto min-h-0" style="min-width: 8rem;">
       <div class="text-gray-100 p-1 truncate">{{ config.wmTitle || t('regex_panel.name') }}</div>
       <div class="flex flex-col gap-y-1 overflow-y-auto min-h-0">
@@ -25,10 +25,11 @@ export default {
       wmTitle: '',
       wmWants: 'show',
       wmZorder: null,
-      wmFlags: ['invisible-on-blur'],
+      wmFlags: [],
       // under the stash search field, right of the stash
       anchor: { pos: 'tl', x: 35, y: 72 },
       toggleKey: 'Alt + W',
+      showInGame: false,
       entries: [{ id: 1, name: '', text: '' }]
     }]
   } satisfies WidgetSpec
@@ -39,6 +40,7 @@ export default {
 import { inject, ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MainProcess } from '@/web/background/IPC'
+import { saveConfig } from '@/web/Config'
 import type { WidgetManager } from '../overlay/interfaces.js'
 
 import Widget from '../overlay/Widget.vue'
@@ -50,10 +52,11 @@ const props = defineProps<{
 const wm = inject<WidgetManager>('wm')!
 
 if (props.config.wmFlags[0] === 'uninitialized') {
-  props.config.wmFlags = ['invisible-on-blur']
+  props.config.wmFlags = []
   // under the stash search field, right of the stash
   props.config.anchor = { pos: 'tl', x: 35, y: 72 }
   props.config.toggleKey = 'Alt + W'
+  props.config.showInGame = false
   props.config.entries = [{ id: 1, name: '', text: '' }]
   wm.show(props.config.wmId)
 }
@@ -69,17 +72,10 @@ function stashSearch (text: string) {
 const hotkeyController = MainProcess.onEvent('MAIN->CLIENT::widget-action', (e) => {
   if (e.target !== `regex-panel-toggle:${props.config.wmId}`) return
 
-  // By default the panel is overlay-only (invisible-on-blur). The hotkey shows
-  // it directly over the game, independently of the overlay key, and after
-  // that toggles it on / off.
-  if (props.config.wmFlags.includes('invisible-on-blur')) {
-    props.config.wmFlags = props.config.wmFlags.filter(flag => flag !== 'invisible-on-blur')
-    wm.show(props.config.wmId)
-  } else if (props.config.wmWants === 'show') {
-    wm.hide(props.config.wmId)
-  } else {
-    wm.show(props.config.wmId)
-  }
+  // The hotkey toggles the panel over the game only; opening the overlay
+  // (Shift + Space) always shows the panel while the widget exists.
+  props.config.showInGame = !props.config.showInGame
+  saveConfig()
 })
 
 // tell the main process where the panel is, so it can be clicked

@@ -35,6 +35,7 @@ import { defineComponent, provide, shallowRef, watch, readonly, computed, onMoun
 import { useI18n } from 'vue-i18n'
 import { Host } from '@/web/background/IPC'
 import { Widget, WidgetManager } from './interfaces'
+import type { RegexPanelWidget } from '../regex-panel/widget'
 import { registry } from './widget-registry.js'
 import { AppConfig, saveConfig, pushHostConfig } from '@/web/Config'
 import LoadingAnimation from './LoadingAnimation.vue'
@@ -201,14 +202,23 @@ export default defineComponent({
         showExclusive = undefined
       }
 
-      return AppConfig().widgets.map(w => ({
-        wmId: w.wmId,
-        isVisible:
-          hideUI.value ? (active.value && w.wmWants === 'show' && w.wmFlags.includes('ignore-ui-visibility'))
-            : !active.value && w.wmFlags.includes('invisible-on-blur') ? false
-                : showExclusive ? w === showExclusive
-                  : w.wmWants === 'show'
-      }))
+      return AppConfig().widgets.map(w => {
+        let isVisible: boolean
+        if (hideUI.value) {
+          isVisible = active.value && w.wmWants === 'show' && w.wmFlags.includes('ignore-ui-visibility')
+        } else if (w.wmType === 'regex-panel') {
+          // In the overlay the panel is always present (unless the widget was deleted
+          // or another exclusive widget covers it); over the game it is toggled by its hotkey.
+          isVisible = active.value
+            ? !showExclusive || showExclusive === w
+            : Boolean((w as RegexPanelWidget).showInGame)
+        } else {
+          isVisible = !active.value && w.wmFlags.includes('invisible-on-blur') ? false
+            : showExclusive ? w === showExclusive
+              : w.wmWants === 'show'
+        }
+        return { wmId: w.wmId, isVisible }
+      })
     })
 
     const topmostWidget = computed<Widget>(() => {
