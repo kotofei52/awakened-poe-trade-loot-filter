@@ -13,4 +13,5 @@ export interface WidgetManager {
   bringToTop: (wmId: number) => void
   create: (wmType: string) => void
   setFlag: (wmId: number, flag: string, state: boolean) => void
+  isVisible?: (wmId: number) => boolean
 }

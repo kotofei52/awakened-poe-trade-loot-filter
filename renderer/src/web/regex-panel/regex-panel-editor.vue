@@ -2,6 +2,7 @@
   <div class="max-w-md p-2">
     <input class="bg-gray-900 rounded px-1 w-48 mb-2" :placeholder="t('widget.title')"
       v-model="title" />
+    <ui-checkbox class="mb-2" v-model="markLastClicked">{{ t('regex_panel.mark_last_clicked') }}</ui-checkbox>
     <dnd-container tag="div" class="flex flex-col gap-y-2"
       v-model="entries" item-key="id"
       handle="[data-qa=drag-handle]" :animation="200" :force-fallback="true">
@@ -32,12 +33,13 @@
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DndContainer from 'vuedraggable'
+import UiCheckbox from '@/web/ui/UiCheckbox.vue'
 import { configProp, configModelValue } from '../settings/utils.js'
 import type { RegexPanelWidget } from './widget.js'
 
 export default defineComponent({
   name: 'regex_panel.name',
-  components: { DndContainer },
+  components: { DndContainer, UiCheckbox },
   props: configProp<RegexPanelWidget>(),
   setup (props) {
     const { t } = useI18n()
@@ -57,6 +59,7 @@ export default defineComponent({
           anchor: { pos: 'tl', x: 35, y: 72 },
           toggleKey: 'Alt + W',
           showInGame: false,
+          markLastClicked: true,
           entries: [{ id: 1, name: '', text: '' }]
         } as RegexPanelWidget)
       }
@@ -70,6 +73,10 @@ export default defineComponent({
     return {
       t,
       title: configModelValue(() => widget.value, 'wmTitle'),
+      markLastClicked: computed({
+        get: () => widget.value.markLastClicked !== false,
+        set: (value: boolean) => { widget.value.markLastClicked = value }
+      }),
       entries: configModelValue(() => widget.value, 'entries'),
       removeEntry (id: number) {
         widget.value.entries = widget.value.entries.filter(_ => _.id !== id)

@@ -4,7 +4,9 @@
       <div class="text-gray-100 p-1 truncate">{{ config.wmTitle || t('regex_panel.name') }}</div>
       <div class="flex flex-col gap-y-1 overflow-y-auto min-h-0">
         <button v-for="entry in config.entries" :key="entry.id"
-          @click="stashSearch(entry.text)" :class="$style.searchBtn">{{ entry.name || entry.text }}</button>
+          @click="onEntryClick(entry)" :class="$style.searchBtn">
+          <span v-if="markLastClicked && lastClickedId === entry.id" :class="$style.lastDot" aria-hidden="true"></span>{{ entry.name || entry.text }}
+        </button>
       </div>
     </div>
   </Widget>
@@ -30,6 +32,7 @@ export default {
       anchor: { pos: 'tl', x: 35, y: 72 },
       toggleKey: 'Alt + W',
       showInGame: false,
+      markLastClicked: true,
       entries: [{ id: 1, name: '', text: '' }]
     }]
   } satisfies WidgetSpec
@@ -37,7 +40,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { inject, ref, onMounted, onUnmounted } from 'vue'
+import { inject, ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MainProcess } from '@/web/background/IPC'
 import { saveConfig } from '@/web/Config'
@@ -57,6 +60,7 @@ if (props.config.wmFlags[0] === 'uninitialized') {
   props.config.anchor = { pos: 'tl', x: 35, y: 72 }
   props.config.toggleKey = 'Alt + W'
   props.config.showInGame = false
+  props.config.markLastClicked ??= true
   props.config.entries = [{ id: 1, name: '', text: '' }]
   wm.show(props.config.wmId)
 }
@@ -68,6 +72,22 @@ function stashSearch (text: string) {
     payload: { action: 'stash-search', text }
   })
 }
+
+// Last clicked button is marked with a dot while the panel stays open.
+// The mark is not persisted: it resets when the panel is hidden or closed.
+const lastClickedId = ref<number | null>(null)
+const markLastClicked = computed(() => props.config.markLastClicked !== false)
+
+function onEntryClick (entry: RegexPanelWidget['entries'][number]) {
+  if (!entry.text) return
+  lastClickedId.value = entry.id
+  stashSearch(entry.text)
+}
+
+const panelVisible = computed(() => wm.isVisible ? wm.isVisible(props.config.wmId) : true)
+watch(panelVisible, (visible) => {
+  if (!visible) lastClickedId.value = null
+})
 
 const hotkeyController = MainProcess.onEvent('MAIN->CLIENT::widget-action', (e) => {
   if (e.target !== `regex-panel-toggle:${props.config.wmId}`) return
@@ -112,11 +132,13 @@ const { t } = useI18n()
 
 <style lang="postcss" module>
 .searchBtn {
+  position: relative;
   flex-shrink: 0;
   @apply rounded;
   @apply max-w-sm;
   @apply p-2 leading-4;
   @apply text-gray-100 bg-gray-800;
+  padding-left: 0.75rem;
   text-align: left;
   overflow: hidden;
   white-space: nowrap;
@@ -125,5 +147,15 @@ const { t } = useI18n()
   &:hover {
     @apply bg-gray-700;
   }
+}
+.lastDot {
+  position: absolute;
+  left: 0.25rem;
+  top: 50%;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: -0.1875rem;
+  @apply rounded-full bg-yellow-400;
+  pointer-events: none;
 }
 </style>

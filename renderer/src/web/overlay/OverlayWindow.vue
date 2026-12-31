@@ -260,7 +260,8 @@ export default defineComponent({
       remove,
       bringToTop,
       create,
-      setFlag
+      setFlag,
+      isVisible
     })
 
     function handleBackgroundClick () {
@@ -281,8 +282,7 @@ export default defineComponent({
 
     function isVisible (wmId: Widget['wmId']): boolean {
       return visibilityState.value
-        .find(_ => _.wmId === wmId)!
-        .isVisible
+        .find(_ => _.wmId === wmId)?.isVisible ?? false
     }
 
     document.addEventListener('click', (e) => {

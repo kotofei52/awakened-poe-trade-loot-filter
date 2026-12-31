@@ -276,7 +276,8 @@
   },
   "regex_panel": {
     "name": "Regex panel",
-    "toggle_key": "Show / hide regex panel"
+    "toggle_key": "Show / hide regex panel",
+    "mark_last_clicked": "Mark last clicked button"
   },
   "stash_search": {
     "enable_keys": "Keys",
